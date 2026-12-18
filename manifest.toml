@@ -1,0 +1,117 @@
+version = 1
+repo = "https://github.com/shreudi/matus-dots.git"
+
+[[components]]
+id = "hypr"
+name = "Hyprland"
+description = "Lua-based Hyprland window manager configuration and Matushell bindings"
+category = "WM"
+source = "hypr"
+target = "~/.config/hypr"
+default = true
+optional_deps = ["hyprland"]
+
+[[components.extra_copies]]
+source = "matushell/hypr"
+target = "~/.config/matushell/hypr"
+only_if_missing = true
+
+[[components]]
+id = "matugen"
+name = "Matugen"
+description = "Material You color generation templates and scripts for GTK, Qt, apps, and terminals"
+category = "Theming"
+source = "matugen"
+target = "~/.config/matugen"
+default = true
+optional_deps = ["matugen", "adw-gtk-theme", "darkly-bin", "papirus-folders", "python-materialyoucolor", "qtengine"]
+
+[[components]]
+id = "fontconfig"
+name = "Fontconfig"
+description = "Default font matching and emoji fallback configuration"
+category = "Theming"
+source = "fontconfig"
+target = "~/.config/fontconfig"
+default = true
+post_cmd = "fc-cache -f"
+
+[[components]]
+id = "kitty"
+name = "Kitty"
+description = "Kitty terminal configuration with Matugen color integration"
+category = "Terminal"
+source = "kitty"
+target = "~/.config/kitty"
+default = true
+optional_deps = ["kitty"]
+
+[[components]]
+id = "foot"
+name = "Foot"
+description = "Foot terminal configuration"
+category = "Terminal"
+source = "foot"
+target = "~/.config/foot"
+default = true
+optional_deps = ["foot"]
+
+[[components]]
+id = "fish"
+name = "Fish"
+description = "Fish shell configuration and prompt"
+category = "Shell"
+mutex_group = "term_shell"
+source = "fish"
+target = "~/.config/fish"
+default = true
+preserve_files = ["fish_variables"]
+optional_deps = ["fish", "eza", "fzf", "zoxide", "lazygit", "figlet"]
+post_hint = "Run 'chsh -s $(which fish)' to set Fish as your login shell."
+
+[[components]]
+id = "zsh"
+name = "Zsh"
+description = "Zsh shell configuration (~/.zshrc)"
+category = "Shell"
+mutex_group = "term_shell"
+source = "zshrc"
+target = "~/.zshrc"
+default = false
+optional_deps = ["zsh", "zsh-autosuggestions", "zsh-syntax-highlighting", "oh-my-zsh-git", "eza", "fzf", "zoxide", "lazygit", "figlet"]
+post_hint = "Run 'chsh -s $(which zsh)' to set Zsh as your login shell."
+
+[[components]]
+id = "yazi"
+name = "Yazi"
+description = "Yazi terminal file manager theme"
+category = "Apps"
+source = "yazi"
+target = "~/.config/yazi"
+default = true
+optional_deps = ["yazi"]
+
+[[components]]
+id = "thunar"
+name = "Thunar"
+description = "Thunar and XFCE4 file manager settings and custom actions"
+category = "Apps"
+source = "Thunar"
+target = "~/.config/Thunar"
+default = true
+optional_deps = ["thunar"]
+post_cmd = "xdg-mime default thunar.desktop inode/directory"
+
+[[components.extra_copies]]
+source = "xfce4"
+target = "~/.config/xfce4"
+
+[[components]]
+id = "fastfetch"
+name = "Fastfetch"
+description = "Fastfetch system info configuration"
+category = "Apps"
+source = "fastfetch"
+target = "~/.config/fastfetch"
+default = true
+optional_deps = ["fastfetch"]
