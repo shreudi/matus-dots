@@ -15,8 +15,8 @@ fi
 
 # Mirror matugen-generated gtk-3.0 css into gtk-4.0
 mkdir -p "$HOME/.config/gtk-4.0"
-cp "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
-cp "$HOME/.config/gtk-3.0/thunar.css" "$HOME/.config/gtk-4.0/thunar.css"
+[ -f "$HOME/.config/gtk-3.0/gtk.css" ] && cp "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+[ -f "$HOME/.config/gtk-3.0/thunar.css" ] && cp "$HOME/.config/gtk-3.0/thunar.css" "$HOME/.config/gtk-4.0/thunar.css"
 
 # Set window button layout based on session
 if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ] || [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
@@ -27,8 +27,10 @@ else
   BUTTON_LAYOUT="appmenu:minimize,maximize,close"
 fi
 
-# Read by xdg-desktop-portal-hyprland's Settings portal
-gsettings set org.gnome.desktop.interface gtk-theme "$GTK_THEME"
-gsettings set org.gnome.desktop.wm.preferences button-layout "$BUTTON_LAYOUT"
-gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME"
-gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME"
+# Read by xdg-desktop-portal-gtk's Settings portal (requires gsettings-desktop-schemas + dconf)
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set org.gnome.desktop.interface gtk-theme "$GTK_THEME"
+  gsettings set org.gnome.desktop.wm.preferences button-layout "$BUTTON_LAYOUT"
+  gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME"
+  gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME"
+fi
