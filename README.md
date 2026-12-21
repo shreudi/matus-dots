@@ -1,15 +1,15 @@
 # matus-dots
 
-Optional companion dotfiles for [Matushell](https://github.com/shreudi/matus-shell) (Hyprland, Matugen templates, terminal/shell configs, and related app themes).
+Optional companion dotfiles for [matus](https://github.com/shreudi/matus-shell) (Hyprland, Matugen templates, terminal/shell configs, and related app themes).
 
 ## Prerequisites
 
-Install the `matus-shell` package first (for example via an AUR helper):
+Install the `matus-shell-git` package first (for example via an AUR helper):
 
 ```bash
-paru -S matus-shell
+paru -S matus-shell-git
 # or
-yay -S matus-shell
+yay -S matus-shell-git
 ```
 
 ## Installation
@@ -25,7 +25,6 @@ Non-interactive options:
 ```bash
 matus setup --all                # Install all default components
 matus setup --only hypr,matugen  # Install specific components
-matus setup --dry-run            # Preview changes without modifying files
 ```
 
 To pull and selectively apply future dotfile updates:
