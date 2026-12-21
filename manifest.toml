@@ -61,25 +61,11 @@ id = "fish"
 name = "Fish"
 description = "Fish shell configuration and prompt"
 category = "Shell"
-mutex_group = "term_shell"
 source = "fish"
 target = "~/.config/fish"
 default = true
 preserve_files = ["fish_variables", "conf.d"]
 optional_deps = ["fish", "eza", "fzf", "zoxide", "lazygit", "figlet"]
-post_hint = "Run 'chsh -s $(which fish)' to set Fish as your login shell."
-
-[[components]]
-id = "zsh"
-name = "Zsh"
-description = "Zsh shell configuration (~/.zshrc)"
-category = "Shell"
-mutex_group = "term_shell"
-source = "zshrc"
-target = "~/.zshrc"
-default = false
-optional_deps = ["zsh", "zsh-autosuggestions", "zsh-syntax-highlighting", "oh-my-zsh-git", "eza", "fzf", "zoxide", "lazygit", "figlet"]
-post_hint = "Run 'chsh -s $(which zsh)' to set Zsh as your login shell."
 
 [[components]]
 id = "yazi"
