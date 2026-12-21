@@ -65,7 +65,7 @@ mutex_group = "term_shell"
 source = "fish"
 target = "~/.config/fish"
 default = true
-preserve_files = ["fish_variables"]
+preserve_files = ["fish_variables", "conf.d"]
 optional_deps = ["fish", "eza", "fzf", "zoxide", "lazygit", "figlet"]
 post_hint = "Run 'chsh -s $(which fish)' to set Fish as your login shell."
 
