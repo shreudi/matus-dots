@@ -59,13 +59,17 @@ optional_deps = ["foot"]
 [[components]]
 id = "fish"
 name = "Fish"
-description = "Fish shell configuration and prompt"
+description = "Fish shell configuration, prompt, and Fastfetch greeting"
 category = "Shell"
 source = "fish"
 target = "~/.config/fish"
 default = true
 preserve_files = ["fish_variables", "conf.d"]
-optional_deps = ["fish", "eza", "fzf", "zoxide", "lazygit", "figlet"]
+optional_deps = ["fish", "fastfetch", "eza", "fzf", "zoxide", "lazygit", "figlet"]
+
+[[components.extra_copies]]
+source = "fastfetch"
+target = "~/.config/fastfetch"
 
 [[components]]
 id = "yazi"
@@ -91,13 +95,3 @@ post_cmd = "xdg-mime default thunar.desktop inode/directory"
 [[components.extra_copies]]
 source = "xfce4"
 target = "~/.config/xfce4"
-
-[[components]]
-id = "fastfetch"
-name = "Fastfetch"
-description = "Fastfetch system info configuration"
-category = "Apps"
-source = "fastfetch"
-target = "~/.config/fastfetch"
-default = true
-optional_deps = ["fastfetch"]
