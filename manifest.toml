@@ -44,7 +44,7 @@ category = "Terminal"
 source = "kitty"
 target = "~/.config/kitty"
 default = true
-optional_deps = ["kitty"]
+optional_deps = ["kitty", "fish"]
 
 [[components]]
 id = "foot"
