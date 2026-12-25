@@ -29,7 +29,7 @@ optional_deps = ["matugen", "adw-gtk-theme", "darkly-bin", "papirus-folders", "p
 [[components]]
 id = "fontconfig"
 name = "Fontconfig"
-description = "Default font matching and emoji fallback configuration"
+description = "Grayscale antialiasing and slight hinting font rendering configuration"
 category = "Theming"
 source = "fontconfig"
 target = "~/.config/fontconfig"
