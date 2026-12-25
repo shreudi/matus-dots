@@ -9,7 +9,7 @@ category = "WM"
 source = "hypr"
 target = "~/.config/hypr"
 default = true
-optional_deps = ["hyprland"]
+optional_deps = ["hyprland", "foot", "fish", "thunar", "btop"]
 
 [[components.extra_copies]]
 source = "matushell/hypr"
@@ -54,7 +54,7 @@ category = "Terminal"
 source = "foot"
 target = "~/.config/foot"
 default = true
-optional_deps = ["foot"]
+optional_deps = ["foot", "fish"]
 
 [[components]]
 id = "fish"
