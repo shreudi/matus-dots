@@ -40,9 +40,10 @@ local function apply_cursors()
         string.format("[Icon Theme]\nName=Default\nComment=Default Cursor Theme\nInherits=%s\n", theme)
     write_file(home .. "/.local/share/icons/default/index.theme", index_content)
 
-    -- Apply settings live to Hyprland, GNOME/GTK, and Environment
-    hl.exec_cmd(string.format("hyprctl setcursor %s %d", theme, size))
-    hl.exec_cmd(string.format("gsettings set org.gnome.desktop.interface cursor-theme %q", theme))
+    -- Apply settings live to Hyprland, GNOME/GTK, and Environment (single-quoted for shell safety)
+    local quotedTheme = "'" .. theme:gsub("'", "'\\''") .. "'"
+    hl.exec_cmd(string.format("hyprctl setcursor %s %d", quotedTheme, size))
+    hl.exec_cmd(string.format("gsettings set org.gnome.desktop.interface cursor-theme %s", quotedTheme))
     hl.exec_cmd(string.format("gsettings set org.gnome.desktop.interface cursor-size %d", size))
 end
 
