@@ -11,13 +11,13 @@ hl.curve("standardAccel", { type = "bezier", points = { { 0.3, 0 }, { 1, 1 } } }
 -- Window animations
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 3, bezier = "standardDecel", style = "popin 80%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "standardAccel" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 3, bezier = "standard" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "standard" })
 
 -- Workspace animations
 hl.animation({
     leaf = "workspaces",
     enabled = true,
-    speed = 4,
+    speed = 6,
     bezier = "standardDecel",
     style = vars.workspaceStyle,
 })
