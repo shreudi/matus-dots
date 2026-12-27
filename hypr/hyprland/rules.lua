@@ -20,11 +20,6 @@ local todo_app_tag = "todo_app"
 -- Fullscreen windows are never translucent
 hl.window_rule({ match = { fullscreen = true }, opacity = "1.0 override" })
 
--- opacity mode: single (opacitySingleMode == 1). Split mode (0) adds nothing.
-if vars.opacitySingleMode == 1 then
-    hl.window_rule({ match = { fullscreen = false }, opacity = vars.singleWindowOpacity .. " override" })
-end
-
 -- Center all floating windows (not xwayland cause popups)
 hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
@@ -158,21 +153,36 @@ fn.create_tag(float_tag, { float = true })
 fn.create_tag(float_50_60_tag, { float = true, size = "(monitor_w*0.5) (monitor_h*0.6)", center = true })
 fn.create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0.7)", center = true })
 fn.create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
-fn.create_tag(xwl_popup_tag, {
-    no_dim = true,
-    no_shadow = true,
-    no_blur = true,
-    opaque = true,
-    rounding = math.min(10, vars.windowRounding), -- Popups are usually small, so we want to limit the rounding
-})
 fn.create_tag(system_monitor_tag, { workspace = "special:sysmon" })
 fn.create_tag(music_player_tag, { workspace = "special:music" })
 fn.create_tag(communication_app_tag, { workspace = "special:communication" })
 fn.create_tag(todo_app_tag, { workspace = "special:todo" })
 
--------------------------
----- Workspace rules ----
--------------------------
+-- Shell-overridable rules applied after shell-override.lua so disabled
+-- opacitySingleMode leaves no stale rule and overridden values take precedence.
+local function apply_overrides(win_overrides)
+    local w = type(win_overrides) == "table" and win_overrides or {}
 
-hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = vars.singleWindowGapsOut })
-hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = vars.singleWindowGapsOut })
+    local opacity_mode = w.opacity_single_mode ~= nil and w.opacity_single_mode or vars.opacitySingleMode
+    local single_opacity = w.single_window_opacity ~= nil and w.single_window_opacity or vars.singleWindowOpacity
+    if opacity_mode == 1 then
+        hl.window_rule({ match = { fullscreen = false }, opacity = single_opacity .. " override" })
+    end
+
+    local popup_rounding = w.rounding ~= nil and w.rounding or vars.windowRounding
+    fn.create_tag(xwl_popup_tag, {
+        no_dim = true,
+        no_shadow = true,
+        no_blur = true,
+        opaque = true,
+        rounding = math.min(10, popup_rounding), -- Popups are usually small, so we want to limit the rounding
+    })
+
+    local single_gaps_out = w.single_window_gaps_out ~= nil and w.single_window_gaps_out or vars.singleWindowGapsOut
+    hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = single_gaps_out })
+    hl.workspace_rule({ workspace = "f[1]s[false]", gaps_out = single_gaps_out })
+end
+
+return {
+    apply_overrides = apply_overrides,
+}

@@ -70,6 +70,7 @@ maybe_create(
     .. '    monitors = {},\n'
     .. '    input = {},\n'
     .. '    cursor = {},\n'
+    .. '    windows = {},\n'
     .. '}\n\n'
     .. 'for _, mon in pairs(M.monitors) do\n'
     .. '    hl.monitor(mon)\n'
@@ -153,4 +154,75 @@ maybe_create(
 dofile(matus .. "/hyprland.lua")
 
 -- Shell-managed overrides written by matus (Hub settings take precedence over user config)
-dofile(matus .. "/shell-override.lua")
+local shell_override = dofile(matus .. "/shell-override.lua")
+local win_overrides = (type(shell_override) == "table" and type(shell_override.windows) == "table")
+    and shell_override.windows
+    or {}
+
+if next(win_overrides) ~= nil then
+    local function pick(src, keys)
+        if type(src) ~= "table" then return nil end
+        local dst = {}
+        for _, k in ipairs(keys) do
+            if src[k] ~= nil then dst[k] = src[k] end
+        end
+        return next(dst) ~= nil and dst or nil
+    end
+
+    local cfg = {}
+
+    local general = {}
+    if win_overrides.tiling_layout ~= nil then general.layout = win_overrides.tiling_layout end
+    if win_overrides.gaps_in ~= nil then general.gaps_in = win_overrides.gaps_in end
+    if win_overrides.gaps_out ~= nil then general.gaps_out = win_overrides.gaps_out end
+    if win_overrides.gaps_workspaces ~= nil then general.gaps_workspaces = win_overrides.gaps_workspaces end
+    if win_overrides.border_size ~= nil then general.border_size = win_overrides.border_size end
+    if next(general) ~= nil then cfg.general = general end
+
+    cfg.dwindle = pick(win_overrides.dwindle, {
+        "preserve_split", "smart_split", "smart_resizing",
+    })
+    cfg.master = pick(win_overrides.master, {
+        "mfact", "orientation", "new_status",
+    })
+    cfg.scrolling = pick(win_overrides.scrolling, {
+        "column_width", "fullscreen_on_one_column", "focus_fit_method",
+        "follow_focus", "follow_min_visible", "explicit_column_widths", "direction",
+    })
+
+    local decoration = {}
+    if win_overrides.rounding ~= nil then decoration.rounding = win_overrides.rounding end
+    if win_overrides.rounding_power ~= nil then decoration.rounding_power = win_overrides.rounding_power end
+    if win_overrides.active_opacity ~= nil then decoration.active_opacity = win_overrides.active_opacity end
+    if win_overrides.inactive_opacity ~= nil then decoration.inactive_opacity = win_overrides.inactive_opacity end
+    decoration.blur = pick(win_overrides.blur, {
+        "enabled", "size", "passes", "xray", "special", "popups", "input_methods",
+        "noise", "brightness", "contrast", "vibrancy", "vibrancy_darkness",
+    })
+    decoration.shadow = pick(win_overrides.shadow, {
+        "enabled", "range", "render_power", "offset",
+    })
+    decoration.motion_blur = pick(win_overrides.motion_blur, {
+        "enabled", "samples",
+    })
+    decoration.wobble = pick(win_overrides.wobble, {
+        "enabled", "mesh", "stiffness", "damping", "mass", "intensity",
+        "value_epsilon", "velocity_epsilon",
+    })
+    if next(decoration) ~= nil then cfg.decoration = decoration end
+
+    if next(cfg) ~= nil then
+        hl.config(cfg)
+    end
+
+    if win_overrides.animation_profile ~= nil
+        or win_overrides.animation_speed ~= nil
+        or win_overrides.workspace_style ~= nil
+    then
+        require("hyprland.animations").apply(win_overrides)
+    elseif win_overrides.animations_enabled ~= nil then
+        hl.config({ animations = { enabled = win_overrides.animations_enabled } })
+    end
+end
+
+require("hyprland.rules").apply_overrides(win_overrides)
