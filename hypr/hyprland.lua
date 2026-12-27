@@ -178,18 +178,12 @@ if next(win_overrides) ~= nil then
     if win_overrides.gaps_workspaces ~= nil then general.gaps_workspaces = win_overrides.gaps_workspaces end
     if win_overrides.border_size ~= nil then general.border_size = win_overrides.border_size end
     local general_col = {}
-    local scheme = require("scheme.current")
-    local function resolve_border(val, alpha)
-        if val == nil or val == "" then return nil end
-        if scheme[val] ~= nil then
-            return "rgba(" .. scheme[val] .. alpha .. ")"
-        end
-        return val
+    if win_overrides.active_border ~= nil and win_overrides.active_border ~= "" then
+        general_col.active_border = win_overrides.active_border
     end
-    local active_b = resolve_border(win_overrides.active_border, "e6")
-    local inactive_b = resolve_border(win_overrides.inactive_border, "1a")
-    if active_b ~= nil then general_col.active_border = active_b end
-    if inactive_b ~= nil then general_col.inactive_border = inactive_b end
+    if win_overrides.inactive_border ~= nil and win_overrides.inactive_border ~= "" then
+        general_col.inactive_border = win_overrides.inactive_border
+    end
     if next(general_col) ~= nil then general.col = general_col end
     if next(general) ~= nil then cfg.general = general end
 
