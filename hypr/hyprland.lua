@@ -89,9 +89,26 @@ do
         f:close()
         local cursor_block = content:match("cursor%s*=%s*(%b{})")
         if cursor_block then
-            local t = cursor_block:match('theme%s*=%s*"([^"]*)"')
+            local _, val_start = cursor_block:find('theme%s*=%s*"')
+            if val_start then
+                local buf = {}
+                local i = val_start + 1
+                while i <= #cursor_block do
+                    local ch = cursor_block:sub(i, i)
+                    if ch == '\\' and i < #cursor_block then
+                        buf[#buf + 1] = cursor_block:sub(i + 1, i + 1)
+                        i = i + 2
+                    elseif ch == '"' then
+                        break
+                    else
+                        buf[#buf + 1] = ch
+                        i = i + 1
+                    end
+                end
+                local t = table.concat(buf)
+                if t ~= "" then MATUSHELL_CURSOR_THEME = t end
+            end
             local s = tonumber(cursor_block:match("size%s*=%s*(%d+)"))
-            if t and t ~= "" then MATUSHELL_CURSOR_THEME = t end
             if s and s > 0 then MATUSHELL_CURSOR_SIZE = s end
         end
     end

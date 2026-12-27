@@ -1,9 +1,10 @@
 local vars  = require("variables")
 
--- Sanitized inputs
+-- Sanitized inputs (aligned with backend sanitizeCursorTheme)
 local rawTheme = MATUSHELL_CURSOR_THEME or vars.cursorTheme or "Adwaita"
 local rawSize  = MATUSHELL_CURSOR_SIZE or vars.cursorSize
-local theme = string.gsub(tostring(rawTheme), "['\"\n\r%s]", "")
+local theme = string.gsub(tostring(rawTheme), "['\"\\/;:=%[%]%c%s]", "")
+if theme == "" then theme = "Adwaita" end
 local size  = tonumber(rawSize) or 24
 
 -- Helper for direct file writing (avoids spawning unnecessary subshells)
