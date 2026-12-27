@@ -85,6 +85,9 @@ require("hyprland.keybinds")
 -- Shell module (matushell)
 require("shell.matus")
 
+-- Shell override marker so matus daemon can verify Matushell's Lua config is active.
+MATUSHELL_OVERRIDE = 1
+
 -- User free config: monitors, extra binds/rules, anything you want
 maybe_create(
     matus .. "/hyprland.lua",
@@ -94,3 +97,18 @@ maybe_create(
     .. 'local fn     = require("hyprland.functions")\n'
 )
 dofile(matus .. "/hyprland.lua")
+
+-- Shell-managed overrides written by matus (Hub settings take precedence over user config)
+maybe_create(
+    matus .. "/shell-override.lua",
+    '-- Shell-managed Hyprland overrides written by matus.\n'
+    .. '-- Loaded after hyprland.lua so Hub settings take precedence.\n'
+    .. 'local M = {\n'
+    .. '    monitors = {},\n'
+    .. '}\n\n'
+    .. 'for _, mon in pairs(M.monitors) do\n'
+    .. '    hl.monitor(mon)\n'
+    .. 'end\n\n'
+    .. 'return M\n'
+)
+dofile(matus .. "/shell-override.lua")
