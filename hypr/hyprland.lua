@@ -60,6 +60,43 @@ if type(overrides) == "table" then
     end
 end
 
+-- Ensure shell-override.lua exists and expose cursor overrides early for
+-- env/execs without applying monitors/input/cursor config before user hyprland.lua.
+maybe_create(
+    matus .. "/shell-override.lua",
+    '-- Shell-managed Hyprland overrides written by matus.\n'
+    .. '-- Loaded after hyprland.lua so Hub settings take precedence.\n'
+    .. 'local M = {\n'
+    .. '    monitors = {},\n'
+    .. '    input = {},\n'
+    .. '    cursor = {},\n'
+    .. '}\n\n'
+    .. 'for _, mon in pairs(M.monitors) do\n'
+    .. '    hl.monitor(mon)\n'
+    .. 'end\n\n'
+    .. 'if next(M.input) ~= nil then\n'
+    .. '    hl.config({ input = M.input })\n'
+    .. 'end\n\n'
+    .. 'if M.cursor.inactive_timeout ~= nil then\n'
+    .. '    hl.config({ cursor = { inactive_timeout = M.cursor.inactive_timeout } })\n'
+    .. 'end\n\n'
+    .. 'return M\n'
+)
+do
+    local f = io.open(matus .. "/shell-override.lua", "r")
+    if f then
+        local content = f:read("*a")
+        f:close()
+        local cursor_block = content:match("cursor%s*=%s*(%b{})")
+        if cursor_block then
+            local t = cursor_block:match('theme%s*=%s*"([^"]*)"')
+            local s = tonumber(cursor_block:match("size%s*=%s*(%d+)"))
+            if t and t ~= "" then MATUSHELL_CURSOR_THEME = t end
+            if s and s > 0 then MATUSHELL_CURSOR_SIZE = s end
+        end
+    end
+end
+
 -- Default monitor conf. Add your own hl.monitor() calls in user/hyprland.lua.
 hl.monitor({
     output   = "",
@@ -99,16 +136,4 @@ maybe_create(
 dofile(matus .. "/hyprland.lua")
 
 -- Shell-managed overrides written by matus (Hub settings take precedence over user config)
-maybe_create(
-    matus .. "/shell-override.lua",
-    '-- Shell-managed Hyprland overrides written by matus.\n'
-    .. '-- Loaded after hyprland.lua so Hub settings take precedence.\n'
-    .. 'local M = {\n'
-    .. '    monitors = {},\n'
-    .. '}\n\n'
-    .. 'for _, mon in pairs(M.monitors) do\n'
-    .. '    hl.monitor(mon)\n'
-    .. 'end\n\n'
-    .. 'return M\n'
-)
 dofile(matus .. "/shell-override.lua")

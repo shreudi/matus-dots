@@ -1,8 +1,10 @@
 local vars  = require("variables")
 
 -- Sanitized inputs
-local theme = string.gsub(tostring(vars.cursorTheme or "Adwaita"), "['\"\n\r%s]", "")
-local size  = tonumber(vars.cursorSize) or 24
+local rawTheme = MATUSHELL_CURSOR_THEME or vars.cursorTheme or "Adwaita"
+local rawSize  = MATUSHELL_CURSOR_SIZE or vars.cursorSize
+local theme = string.gsub(tostring(rawTheme), "['\"\n\r%s]", "")
+local size  = tonumber(rawSize) or 24
 
 -- Helper for direct file writing (avoids spawning unnecessary subshells)
 local function write_file(filepath, content)

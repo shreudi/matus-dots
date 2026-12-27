@@ -7,10 +7,12 @@ if home then
 end
 
 -- Cursor
-hl.env("HYPRCURSOR_THEME", vars.cursorTheme)
-hl.env("XCURSOR_THEME", vars.cursorTheme)
-hl.env("HYPRCURSOR_SIZE", vars.cursorSize)
-hl.env("XCURSOR_SIZE", vars.cursorSize)
+local cursorTheme = MATUSHELL_CURSOR_THEME or vars.cursorTheme
+local cursorSize = MATUSHELL_CURSOR_SIZE or vars.cursorSize
+hl.env("HYPRCURSOR_THEME", cursorTheme)
+hl.env("XCURSOR_THEME", cursorTheme)
+hl.env("HYPRCURSOR_SIZE", cursorSize)
+hl.env("XCURSOR_SIZE", cursorSize)
 
 -- Themes
 hl.env("QT_QPA_PLATFORMTHEME", "qtengine")
