@@ -177,14 +177,6 @@ if next(win_overrides) ~= nil then
     if win_overrides.gaps_out ~= nil then general.gaps_out = win_overrides.gaps_out end
     if win_overrides.gaps_workspaces ~= nil then general.gaps_workspaces = win_overrides.gaps_workspaces end
     if win_overrides.border_size ~= nil then general.border_size = win_overrides.border_size end
-    local general_col = {}
-    if win_overrides.active_border ~= nil and win_overrides.active_border ~= "" then
-        general_col.active_border = win_overrides.active_border
-    end
-    if win_overrides.inactive_border ~= nil and win_overrides.inactive_border ~= "" then
-        general_col.inactive_border = win_overrides.inactive_border
-    end
-    if next(general_col) ~= nil then general.col = general_col end
     if next(general) ~= nil then cfg.general = general end
 
     cfg.dwindle = pick(win_overrides.dwindle, {
