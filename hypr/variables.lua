@@ -85,11 +85,9 @@ return {
     inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "1A)",
 
     -- Animations
-    -- "m3-expressive", "m3-hybrid", "m3-standard", "simple"
+    -- "m3-expressive", "m3-hybrid", "m3-emphasized", "m3-standard", "simple"
     animationProfile = "m3-hybrid",
     animationsEnabled = true,
-    -- only used by the "simple" profile
-    animationSpeed = 8,
 
     -- slide, slidevert, slidefade, slidefadevert
     workspaceStyle = "slide",

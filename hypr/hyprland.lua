@@ -216,7 +216,6 @@ if next(win_overrides) ~= nil then
     end
 
     if win_overrides.animation_profile ~= nil
-        or win_overrides.animation_speed ~= nil
         or win_overrides.workspace_style ~= nil
     then
         require("hyprland.animations").apply(win_overrides)
