@@ -1,10 +1,25 @@
 -- All variables
 local scheme = require("scheme.current")
 
+-- VMware's svga3d cannot finish Hyprland's page flips (black desktop with a
+-- live cursor), so env.lua pins Mesa to llvmpipe and the blur defaults below
+-- stay cheap on its software renderer.
+local isVMware = false
+do
+    local f = io.open("/sys/class/dmi/id/sys_vendor", "r")
+    if f then
+        isVMware = (f:read("*l") or ""):lower():find("vmware", 1, true) ~= nil
+        f:close()
+    end
+end
+
 return {
     ------------------
     ---- HYPRLAND ----
     ------------------
+
+    -- Hardware
+    isVMware = isVMware,
 
     -- Apps
     terminal = "foot",
@@ -35,8 +50,8 @@ return {
     blurSpecialWs = false,
     blurPopups = true,
     blurInputMethods = true,
-    blurSize = 10,
-    blurPasses = 3,
+    blurSize = isVMware and 3 or 10,
+    blurPasses = isVMware and 1 or 3,
     blurXray = false,
     blurNoise = 0.04,
     blurBrightness = 1,

@@ -116,9 +116,12 @@ do
 end
 
 -- Default monitor conf. Add your own hl.monitor() calls in user/hyprland.lua.
+-- "highrr" can pick a tiny mode on VMware (800x600 tops its mode list's
+-- refresh rates), so VMware gets "preferred" instead.
+local monitorMode = require("variables").isVMware and "preferred" or "highrr"
 hl.monitor({
     output   = "",
-    mode     = "highrr",
+    mode     = monitorMode,
     position = "0x0",
     scale    = 1
 })
