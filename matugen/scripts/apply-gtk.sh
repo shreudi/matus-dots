@@ -28,8 +28,10 @@ update_gtk_ini_icon_theme() {
     return 0
   fi
 
+  local target=""
+  target="$(readlink -f "$ini_path" 2>/dev/null || printf '%s' "$ini_path")"
   local tmp=""
-  tmp="$(mktemp "${ini_path}.XXXXXX")"
+  tmp="$(mktemp "${target}.XXXXXX")"
   if awk -v val="$theme" '
     BEGIN { in_sec = 0; found_sec = 0; written = 0 }
     /^[[:space:]]*\[.*\][[:space:]]*$/ {
@@ -61,8 +63,9 @@ update_gtk_ini_icon_theme() {
         print "gtk-icon-theme-name=" val
       }
     }
-  ' "$ini_path" > "$tmp"; then
-    mv "$tmp" "$ini_path"
+  ' "$target" > "$tmp"; then
+    chmod 644 "$tmp"
+    mv "$tmp" "$target"
   else
     rm -f "$tmp"
   fi
