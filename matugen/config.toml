@@ -137,6 +137,7 @@ output_path = '~/.config/qtengine/matushell.colors'
 [templates.qtengine-config]
 input_path = '~/.config/matugen/templates/qtengine.json'
 output_path = '~/.config/qtengine/config.json'
+post_hook = 'bash ~/.config/matugen/scripts/apply-qtengine.sh {{ is_dark_mode }} &'
 
 # Steam
 [templates.steam-material]
