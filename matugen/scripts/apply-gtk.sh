@@ -2,55 +2,81 @@
 set -e
 
 IS_DARK="$1"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [ "$IS_DARK" = "true" ]; then
   GTK_THEME="adw-gtk3-dark"
   COLOR_SCHEME="prefer-dark"
-  ICON_THEME="Papirus-Dark"
 else
   GTK_THEME="adw-gtk3"
   COLOR_SCHEME="prefer-light"
-  ICON_THEME="Papirus-Light"
 fi
 
-# Respect matus's custom icon theme (and resolve -Dark/-Light siblings).
-resolve_icon_variant() {
-  local theme="$1"
-  local is_dark="$2"
-  local candidate=""
-  local root=""
-  local data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
+# shellcheck source=resolve-icon-theme.sh
+source "$SCRIPT_DIR/resolve-icon-theme.sh"
+ICON_THEME="$(resolve_icon_theme "$IS_DARK")"
 
-  case "$theme" in
-    *-Dark)  [ "$is_dark" = "true" ]  || candidate="${theme%-Dark}-Light" ;;
-    *-Light) [ "$is_dark" = "false" ] || candidate="${theme%-Light}-Dark" ;;
-    *-dark)  [ "$is_dark" = "true" ]  || candidate="${theme%-dark}-light" ;;
-    *-light) [ "$is_dark" = "false" ] || candidate="${theme%-light}-dark" ;;
-  esac
+update_gtk_ini_icon_theme() {
+  local ini_path="$1"
+  local theme="$2"
+  local dir=""
+  dir="$(dirname "$ini_path")"
+  mkdir -p "$dir"
 
-  if [ -n "$candidate" ]; then
-    for root in "$data_home/icons" "$HOME/.icons" /usr/local/share/icons /usr/share/icons; do
-      if [ -f "$root/$candidate/index.theme" ]; then
-        printf '%s\n' "$candidate"
-        return 0
-      fi
-    done
+  if [ ! -f "$ini_path" ]; then
+    printf '[Settings]\ngtk-icon-theme-name=%s\n' "$theme" > "$ini_path"
+    return 0
   fi
-  printf '%s\n' "$theme"
+
+  local tmp=""
+  tmp="$(mktemp "${ini_path}.XXXXXX")"
+  if awk -v val="$theme" '
+    BEGIN { in_sec = 0; found_sec = 0; written = 0 }
+    /^[[:space:]]*\[.*\][[:space:]]*$/ {
+      if (in_sec && !written) {
+        print "gtk-icon-theme-name=" val
+        written = 1
+      }
+      sec = $0
+      gsub(/^[[:space:]]*|[[:space:]]*$/, "", sec)
+      in_sec = (sec == "[Settings]")
+      if (in_sec) found_sec = 1
+      print $0
+      next
+    }
+    in_sec && /^[[:space:]]*gtk-icon-theme-name[[:space:]]*=/ {
+      if (!written) {
+        print "gtk-icon-theme-name=" val
+        written = 1
+      }
+      next
+    }
+    { print $0 }
+    END {
+      if (!found_sec) {
+        print ""
+        print "[Settings]"
+        print "gtk-icon-theme-name=" val
+      } else if (in_sec && !written) {
+        print "gtk-icon-theme-name=" val
+      }
+    }
+  ' "$ini_path" > "$tmp"; then
+    mv "$tmp" "$ini_path"
+  else
+    rm -f "$tmp"
+  fi
 }
 
-ICON_STATE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/matushell/icon-theme"
-if [ -f "$ICON_STATE_FILE" ]; then
-  CUSTOM_ICON_THEME="$(tr -d '\r\n' < "$ICON_STATE_FILE" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-  if [ -n "$CUSTOM_ICON_THEME" ]; then
-    ICON_THEME="$(resolve_icon_variant "$CUSTOM_ICON_THEME" "$IS_DARK")"
-  fi
-fi
-
 # Mirror matugen-generated gtk-3.0 css into gtk-4.0
-mkdir -p "$HOME/.config/gtk-4.0"
-[ -f "$HOME/.config/gtk-3.0/gtk.css" ] && cp "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
-[ -f "$HOME/.config/gtk-3.0/thunar.css" ] && cp "$HOME/.config/gtk-3.0/thunar.css" "$HOME/.config/gtk-4.0/thunar.css"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+mkdir -p "$CONFIG_HOME/gtk-4.0"
+[ -f "$CONFIG_HOME/gtk-3.0/gtk.css" ] && cp "$CONFIG_HOME/gtk-3.0/gtk.css" "$CONFIG_HOME/gtk-4.0/gtk.css"
+[ -f "$CONFIG_HOME/gtk-3.0/thunar.css" ] && cp "$CONFIG_HOME/gtk-3.0/thunar.css" "$CONFIG_HOME/gtk-4.0/thunar.css"
+
+# Keep GTK 3 & 4 settings.ini in sync with the resolved icon theme
+update_gtk_ini_icon_theme "$CONFIG_HOME/gtk-3.0/settings.ini" "$ICON_THEME"
+update_gtk_ini_icon_theme "$CONFIG_HOME/gtk-4.0/settings.ini" "$ICON_THEME"
 
 # Set window button layout based on session
 if [ "$XDG_CURRENT_DESKTOP" = "Hyprland" ] || [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then

@@ -2,46 +2,11 @@
 set -e
 
 IS_DARK="$1"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [ "$IS_DARK" = "true" ]; then
-  ICON_THEME="Papirus-Dark"
-else
-  ICON_THEME="Papirus-Light"
-fi
-
-# Respect matus's custom icon theme (and resolve -Dark/-Light siblings).
-resolve_icon_variant() {
-  local theme="$1"
-  local is_dark="$2"
-  local candidate=""
-  local root=""
-  local data_home="${XDG_DATA_HOME:-$HOME/.local/share}"
-
-  case "$theme" in
-    *-Dark)  [ "$is_dark" = "true" ]  || candidate="${theme%-Dark}-Light" ;;
-    *-Light) [ "$is_dark" = "false" ] || candidate="${theme%-Light}-Dark" ;;
-    *-dark)  [ "$is_dark" = "true" ]  || candidate="${theme%-dark}-light" ;;
-    *-light) [ "$is_dark" = "false" ] || candidate="${theme%-light}-dark" ;;
-  esac
-
-  if [ -n "$candidate" ]; then
-    for root in "$data_home/icons" "$HOME/.icons" /usr/local/share/icons /usr/share/icons; do
-      if [ -f "$root/$candidate/index.theme" ]; then
-        printf '%s\n' "$candidate"
-        return 0
-      fi
-    done
-  fi
-  printf '%s\n' "$theme"
-}
-
-ICON_STATE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/matushell/icon-theme"
-if [ -f "$ICON_STATE_FILE" ]; then
-  CUSTOM_ICON_THEME="$(tr -d '\r\n' < "$ICON_STATE_FILE" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
-  if [ -n "$CUSTOM_ICON_THEME" ]; then
-    ICON_THEME="$(resolve_icon_variant "$CUSTOM_ICON_THEME" "$IS_DARK")"
-  fi
-fi
+# shellcheck source=resolve-icon-theme.sh
+source "$SCRIPT_DIR/resolve-icon-theme.sh"
+ICON_THEME="$(resolve_icon_theme "$IS_DARK")"
 
 # Patch qtengine config.json with the resolved icon theme without clobbering other keys.
 QTENGINE_CFG="${QTENGINE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/qtengine/config.json}"
