@@ -258,6 +258,7 @@ return {
 
     -- Capture
     kbColorPicker = "SUPER + SHIFT + C",
+    kbCaptureText = "SUPER + SHIFT + O",
     kbScreenshotRegion = "SUPER + SHIFT + S",
     kbScreenshotFullscreen = "Print",
     kbRecordFullscreen = "SUPER + ALT + R",
