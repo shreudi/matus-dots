@@ -116,9 +116,10 @@ do
 end
 
 -- Default monitor conf. Add your own hl.monitor() calls in user/hyprland.lua.
+local monitorMode = require("hyprland.platform").isVMware and "preferred" or "highrr"
 hl.monitor({
     output   = "",
-    mode     = "highrr",
+    mode     = monitorMode,
     position = "0x0",
     scale    = 1
 })

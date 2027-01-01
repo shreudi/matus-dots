@@ -1,4 +1,5 @@
 local vars = require("variables")
+local platform = require("hyprland.platform")
 
 local home = os.getenv("HOME")
 if home then
@@ -41,3 +42,11 @@ hl.env("OGL_DEDICATED_HW_STATE_PER_CONTEXT", "1")
 hl.env("NVD_BACKEND", "direct")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
+
+-- VMware
+if platform.isVMware then
+    hl.env("LIBGL_ALWAYS_SOFTWARE", "1")
+    hl.env("GALLIUM_DRIVER", "llvmpipe")
+    hl.env("MESA_LOADER_DRIVER_OVERRIDE", "llvmpipe")
+    hl.env("WLR_NO_HARDWARE_CURSORS", "1")
+end

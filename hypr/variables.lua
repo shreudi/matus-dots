@@ -1,5 +1,6 @@
 -- All variables
 local scheme = require("scheme.current")
+local platform = require("hyprland.platform")
 
 return {
     ------------------
@@ -35,8 +36,8 @@ return {
     blurSpecialWs = false,
     blurPopups = true,
     blurInputMethods = true,
-    blurSize = 10,
-    blurPasses = 3,
+    blurSize = platform.isVMware and 3 or 10,
+    blurPasses = platform.isVMware and 1 or 3,
     blurXray = false,
     blurNoise = 0.04,
     blurBrightness = 1,
