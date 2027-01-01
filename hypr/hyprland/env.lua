@@ -1,4 +1,5 @@
 local vars = require("variables")
+local platform = require("hyprland.platform")
 
 local home = os.getenv("HOME")
 if home then
@@ -43,10 +44,8 @@ hl.env("NVD_BACKEND", "direct")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
 
--- VMware's svga3d cannot finish Hyprland's page flips — black desktop with
--- a live cursor. The DRI override does the real work: aquamarine's EGL path
--- ignores LIBGL_ALWAYS_SOFTWARE and keeps picking svga3d without it.
-if vars.isVMware then
+-- VMware
+if platform.isVMware then
     hl.env("LIBGL_ALWAYS_SOFTWARE", "1")
     hl.env("GALLIUM_DRIVER", "llvmpipe")
     hl.env("MESA_LOADER_DRIVER_OVERRIDE", "llvmpipe")
