@@ -37,11 +37,13 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 -- Others
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
--- NVIDIA hardware optimization & explicit sync (ignored on non-NVIDIA systems)
-hl.env("OGL_DEDICATED_HW_STATE_PER_CONTEXT", "1")
-hl.env("NVD_BACKEND", "direct")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
+-- NVIDIA hardware optimization & explicit sync
+if platform.isNvidia then
+    hl.env("OGL_DEDICATED_HW_STATE_PER_CONTEXT", "1")
+    hl.env("NVD_BACKEND", "direct")
+    hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+    hl.env("LIBVA_DRIVER_NAME", "nvidia")
+end
 
 -- VMware
 if platform.isVMware then
