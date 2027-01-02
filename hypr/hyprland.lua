@@ -3,7 +3,7 @@
 -- matushell shell module → user free config.
 local home = os.getenv("HOME")
 local hypr = home .. "/.config/hypr"
-local matus = home .. "/.config/matushell/hypr"
+local matus = home .. "/.config/matus/hypr"
 package.path = package.path .. ";" .. hypr .. "/?.lua"
 
 -- User overrides live outside the deployed config dir (in matushell's own
