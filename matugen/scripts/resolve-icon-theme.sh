@@ -1,5 +1,5 @@
 #!/bin/bash
-# Shared icon theme resolver for Matushell matugen hooks.
+# Shared icon theme resolver for Matus matugen hooks.
 # Sourced by apply-gtk.sh and apply-qtengine.sh.
 
 theme_installed() {
@@ -38,7 +38,7 @@ resolve_icon_theme() {
   local default_theme="Papirus-Light"
   [ "$is_dark" = "true" ] && default_theme="Papirus-Dark"
 
-  local state_file="${XDG_CACHE_HOME:-$HOME/.cache}/matushell/icon-theme"
+  local state_file="${XDG_CACHE_HOME:-$HOME/.cache}/matus/icon-theme"
   if [ -f "$state_file" ]; then
     local custom_theme=""
     custom_theme="$(tr -d '\r\n' < "$state_file" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"

@@ -229,7 +229,7 @@ return {
     kbSuspend = "SUPER + SHIFT + L",
 
     ----------------------------
-    ---- MATUSHELL KEYBINDS ----
+    ---- MATUS KEYBINDS ----
     ----------------------------
 
     -- Panels

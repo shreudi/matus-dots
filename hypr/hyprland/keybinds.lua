@@ -1,4 +1,4 @@
--- Core keybinds. matushell-specific globals
+-- Core keybinds. matus-specific globals
 -- live in shell/matus.lua.
 local vars             = require("variables")
 local fn               = require("hyprland.functions")

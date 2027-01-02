@@ -1,6 +1,6 @@
 {
   "theme": {
-    "colorScheme": "~/.config/qtengine/matushell.colors",
+    "colorScheme": "~/.config/qtengine/matus.colors",
     "iconTheme": "Papirus-<* if {{ is_dark_mode }} *>Dark<* else *>Light<* endif *>",
     "style": "Darkly",
     "font": {

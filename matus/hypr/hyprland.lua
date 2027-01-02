@@ -1,4 +1,4 @@
--- Free-form Hyprland config. Loaded after every core module and the matushell
+-- Free-form Hyprland config. Loaded after every core module and the matus
 -- shell module, so anything goes here: monitors, extra window rules, your own
 -- hl.bind() calls, per-machine workarounds, etc.
 local vars   = require("variables")

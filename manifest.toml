@@ -4,7 +4,7 @@ repo = "https://github.com/shreudi/matus-dots.git"
 [[components]]
 id = "hypr"
 name = "Hyprland"
-description = "Lua-based Hyprland window manager configuration and Matushell bindings"
+description = "Lua-based Hyprland window manager configuration and Matus bindings"
 category = "WM"
 source = "hypr"
 target = "~/.config/hypr"

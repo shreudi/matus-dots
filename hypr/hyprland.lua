@@ -1,12 +1,12 @@
 -- Hyprland Lua configuration entry point.
 -- Order: scheme bootstrap → variables (with user overrides) → core modules →
--- matushell shell module → user free config.
+-- matus shell module → user free config.
 local home = os.getenv("HOME")
 local hypr = home .. "/.config/hypr"
 local matus = home .. "/.config/matus/hypr"
 package.path = package.path .. ";" .. hypr .. "/?.lua"
 
--- User overrides live outside the deployed config dir (in matushell's own
+-- User overrides live outside the deployed config dir (in matus's own
 -- config)
 os.execute("mkdir -p '" .. matus .. "'")
 
@@ -107,10 +107,10 @@ do
                     end
                 end
                 local t = table.concat(buf)
-                if t ~= "" then MATUSHELL_CURSOR_THEME = t end
+                if t ~= "" then MATUS_CURSOR_THEME = t end
             end
             local s = tonumber(cursor_block:match("size%s*=%s*(%d+)"))
-            if s and s > 0 then MATUSHELL_CURSOR_SIZE = s end
+            if s and s > 0 then MATUS_CURSOR_SIZE = s end
         end
     end
 end
@@ -138,11 +138,11 @@ require("hyprland.execs")
 require("hyprland.rules")
 require("hyprland.keybinds")
 
--- Shell module (matushell)
+-- Shell module (matus)
 require("shell.matus")
 
--- Shell override marker so matus daemon can verify Matushell's Lua config is active.
-MATUSHELL_OVERRIDE = 1
+-- Shell override marker so matus daemon can verify Matus's Lua config is active.
+MATUS_OVERRIDE = 1
 
 -- User free config: monitors, extra binds/rules, anything you want
 maybe_create(

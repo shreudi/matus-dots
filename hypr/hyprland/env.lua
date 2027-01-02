@@ -8,8 +8,8 @@ if home then
 end
 
 -- Cursor
-local cursorTheme = MATUSHELL_CURSOR_THEME or vars.cursorTheme
-local cursorSize = MATUSHELL_CURSOR_SIZE or vars.cursorSize
+local cursorTheme = MATUS_CURSOR_THEME or vars.cursorTheme
+local cursorSize = MATUS_CURSOR_SIZE or vars.cursorSize
 hl.env("HYPRCURSOR_THEME", cursorTheme)
 hl.env("XCURSOR_THEME", cursorTheme)
 hl.env("HYPRCURSOR_SIZE", cursorSize)

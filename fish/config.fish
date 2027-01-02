@@ -71,7 +71,7 @@ if status is-interactive
         zoxide init fish --cmd cd | source
     end
 
-    # Greeting: Matushell banner + Fastfetch
+    # Greeting: Matus banner + Fastfetch
     function fish_greeting
         # Clear the screen
         clear
@@ -81,7 +81,7 @@ if status is-interactive
             set -gx SESSION_INITIALIZED 1
             if test (tput cols) -ge 110; and command -q figlet
                 set -l padding "    "
-                set -l banner (figlet -f smslant "Matushell" | sed "s/^/$padding/")
+                set -l banner (figlet -f smslant "Matus" | sed "s/^/$padding/")
                 for line in $banner
                     if string match -rq '\S' -- "$line"
                         printf '\e[36m%s\e[0m\n' "$line"

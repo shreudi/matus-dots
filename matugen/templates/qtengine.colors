@@ -145,8 +145,8 @@ ForegroundPositive=#27ae60
 ForegroundVisited=#9b59b6
 
 [General]
-ColorScheme=Matushell
-Name=Matushell
+ColorScheme=Matus
+Name=Matus
 shadeSortColumn=true
 
 [KDE]

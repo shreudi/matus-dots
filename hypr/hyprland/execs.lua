@@ -1,8 +1,8 @@
 local vars  = require("variables")
 
 -- Sanitized inputs (aligned with backend sanitizeCursorTheme)
-local rawTheme = MATUSHELL_CURSOR_THEME or vars.cursorTheme or "Adwaita"
-local rawSize  = MATUSHELL_CURSOR_SIZE or vars.cursorSize
+local rawTheme = MATUS_CURSOR_THEME or vars.cursorTheme or "Adwaita"
+local rawSize  = MATUS_CURSOR_SIZE or vars.cursorSize
 local theme = string.gsub(tostring(rawTheme), "['\"\\/;:=%[%]%c%s]", "")
 if theme == "" then theme = "Adwaita" end
 local size  = tonumber(rawSize) or 24
@@ -71,6 +71,6 @@ hl.on("hyprland.start", function()
     -- Forward bluetooth media commands to MPRIS
     hl.exec_cmd("mpris-proxy")
 
-    -- Start matushell
+    -- Start matus
     hl.exec_cmd("matus run -d")
 end)

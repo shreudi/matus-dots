@@ -1,6 +1,6 @@
 [tape]
-name = "matushell"
-desc = "Tape for matushell"
+name = "matus"
+desc = "Tape for matus"
 
 [hooks]
 insert = ["matus kill -f || true && sleep 1", "matus run -d", "hyprctl reload"]
