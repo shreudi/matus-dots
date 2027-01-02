@@ -13,7 +13,7 @@ optional_deps = ["hyprland", "foot", "fish", "thunar", "btop"]
 
 [[components.extra_copies]]
 source = "matushell/hypr"
-target = "~/.config/matushell/hypr"
+target = "~/.config/matus/hypr"
 only_if_missing = true
 
 [[components]]

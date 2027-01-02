@@ -14,7 +14,7 @@ yay -S matus-shell-git
 
 ## Installation
 
-Run `matus setup` to interactively pick and install the dotfile components you want. Existing configs are automatically backed up to `~/.config/matushell/backups/`.
+Run `matus setup` to interactively pick and install the dotfile components you want. Existing configs are automatically backed up to `~/.config/matus/backups/`.
 
 ```bash
 matus setup
